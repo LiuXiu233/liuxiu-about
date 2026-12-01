@@ -1,0 +1,90 @@
+---
+import type { ProfileData, SiteConfig } from '../types/metro';
+
+interface Props {
+  site: SiteConfig;
+  profile: ProfileData;
+}
+
+const { site, profile } = Astro.props;
+const isEnglish = site.locale === 'en-US';
+---
+
+<footer
+  class="mt-12 pt-5 border-t flex flex-wrap items-center justify-between gap-3 text-xs"
+  style="border-color: var(--metro-border); color: var(--metro-fg-muted);"
+>
+  <!-- Mobile WP8 "All Apps / All 12 Identities" quick trigger -->
+  <div class="w-full sm:hidden flex justify-end pb-2">
+    <button
+      type="button"
+      data-open-blade="career"
+      data-career-filter="all"
+      class="text-xs tracking-wide cursor-pointer hover:opacity-100"
+      style="color: var(--metro-fg);"
+    >
+      {profile.footer.wp8AllRolesLink}
+    </button>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+    <span>{profile.footer.copyright}</span>
+    <span aria-hidden="true">·</span>
+    <span>
+      {profile.footer.deployedPrefix}{' '}
+      <a
+        href="https://vercel.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline hover:opacity-100"
+        style="color: var(--metro-fg);"
+      >
+        Vercel
+      </a>
+    </span>
+    <span aria-hidden="true">·</span>
+    <a
+      href={site.repoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="underline hover:opacity-100"
+      style="color: var(--metro-fg);"
+    >
+      {profile.footer.viewSource}
+    </a>
+  </div>
+
+  <nav class="flex items-center gap-2 metro-mono" aria-label="Language versions">
+    {isEnglish ? (
+      <>
+        <span class="font-semibold underline" style="color: var(--metro-fg);">
+          {profile.footer.englishLabel}
+        </span>
+        <span aria-hidden="true">|</span>
+        <a
+          href={site.alternateUrl}
+          hreflang="zh-CN"
+          class="opacity-75 hover:opacity-100 transition-opacity"
+          style="color: var(--metro-fg);"
+        >
+          {profile.footer.chineseLabel}
+        </a>
+      </>
+    ) : (
+      <>
+        <a
+          href={site.alternateUrl}
+          hreflang="en"
+          class="opacity-75 hover:opacity-100 transition-opacity"
+          style="color: var(--metro-fg);"
+        >
+          {profile.footer.englishLabel}
+        </a>
+        <span aria-hidden="true">|</span>
+        <span class="font-semibold underline" style="color: var(--metro-fg);">
+          {profile.footer.chineseLabel}
+        </span>
+      </>
+    )}
+  </nav>
+</footer>

@@ -1,0 +1,163 @@
+---
+import type { ProfileData } from '../types/metro';
+import MetroIcons from './MetroIcons.astro';
+
+interface Props {
+  profile: ProfileData;
+}
+
+const { profile } = Astro.props;
+const { xiuMoe, blog } = profile;
+---
+
+<section
+  class="metro-turnstile"
+  style="animation-delay: 110ms;"
+  aria-label={profile.groups.universe}
+>
+  <h2 class="text-sm font-normal tracking-wide mb-3 lowercase" style="color: var(--metro-fg-muted);">
+    {profile.groups.universe}
+  </h2>
+
+  <div class="metro-group-grid">
+    <!-- 4x2 XIU.MOE AETHER-01 FLAGSHIP LIVE TILE -->
+    <a
+      href={xiuMoe.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-metro-tile
+      class="metro-tile tile-4x2 bg-metro-aether p-0"
+      style="border-left: 4px solid #4fd1ff;"
+      aria-label={`${xiuMoe.domain} — ${xiuMoe.title}`}
+    >
+      <div class="live-track">
+        <!-- Face 0: xiu.moe AETHER-01 Portal -->
+        <div id="live-xiumoe-0" class="live-face face-active p-4">
+          <div class="flex items-start justify-between w-full gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xl sm:text-2xl metro-light leading-tight text-[#eaf6ff]">
+                  {xiuMoe.domain}
+                </span>
+                <span class="px-1.5 py-0.5 text-[10px] metro-mono bg-[#4fd1ff]/20 text-[#4fd1ff]">
+                  {xiuMoe.badge}
+                </span>
+              </div>
+              <div class="text-xs text-[#c9d6e3] mt-1">{xiuMoe.title}</div>
+            </div>
+            <div class="text-[#4fd1ff] shrink-0">
+              <MetroIcons name="butterfly" class="w-8 h-8" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between w-full gap-2 text-xs text-[#c9d6e3]">
+            <span class="truncate">{xiuMoe.subtitle}</span>
+            <span class="text-[#4fd1ff] shrink-0" aria-hidden="true">↗</span>
+          </div>
+        </div>
+
+        <!-- Face 1: Four-Domain Worldview Preview -->
+        <div id="live-xiumoe-1" class="live-face face-below p-4 bg-metro-aether-d">
+          <div class="flex items-center justify-between w-full text-[11px] metro-mono text-[#4fd1ff]">
+            <span>{xiuMoe.badge} · PORTAL</span>
+            <span aria-hidden="true">↗</span>
+          </div>
+
+          <div class="my-auto">
+            <div class="text-base sm:text-lg metro-light text-[#eaf6ff] leading-snug">
+              {xiuMoe.secondaryTitle}
+            </div>
+            <div class="text-xs text-[#c9d6e3] mt-1 line-clamp-2">
+              {xiuMoe.secondarySub}
+            </div>
+          </div>
+
+          <div class="text-[11px] metro-mono text-[#4fd1ff]/85">{xiuMoe.domain}</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- 2x2 LIN CHE · AETHER-01 OC TILE -->
+    <a
+      href={xiuMoe.linche.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-metro-tile
+      class="metro-tile tile-2x2 bg-metro-linche p-3.5"
+    >
+      <div class="flex items-start justify-between w-full">
+        <MetroIcons name="crystal" class="w-7 h-7 sm:w-8 sm:h-8" />
+        <span class="text-[10px] metro-mono opacity-85">{xiuMoe.linche.badge}</span>
+      </div>
+
+      <div class="w-full">
+        <div class="text-base sm:text-lg metro-light leading-tight truncate">
+          {xiuMoe.linche.title}
+        </div>
+        <div class="text-[11px] opacity-85 truncate mt-0.5">{xiuMoe.linche.subtitle}</div>
+      </div>
+    </a>
+
+    <!-- 2x2 MEMORY FRAGMENTS GALLERY / 6THSH0W TIMELINE LIVE TILE -->
+    <a
+      href={xiuMoe.gallery.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-metro-tile
+      class="metro-tile tile-2x2 bg-metro-gallery p-0"
+    >
+      <div class="live-track">
+        <div id="live-gallery-0" class="live-face face-active p-3.5">
+          <div class="flex items-baseline justify-between w-full">
+            <MetroIcons name="gallery" class="w-7 h-7" />
+            <span class="text-2xl metro-light tabular-nums opacity-90">{xiuMoe.gallery.count}</span>
+          </div>
+          <div class="w-full">
+            <div class="text-base sm:text-lg metro-light leading-tight truncate">
+              {xiuMoe.gallery.title}
+            </div>
+            <div class="text-[11px] metro-mono opacity-80 truncate mt-0.5">
+              {xiuMoe.gallery.subtitle}
+            </div>
+          </div>
+        </div>
+
+        <div id="live-gallery-1" class="live-face face-below p-3.5 bg-metro-gallery-d">
+          <div class="text-[10px] metro-mono uppercase tracking-wider text-[#4fd1ff]">
+            XIU.MOE
+          </div>
+          <div class="w-full">
+            <div class="text-base sm:text-lg metro-light leading-tight truncate">
+              {xiuMoe.gallery.altTitle}
+            </div>
+            <div class="text-[11px] opacity-80 truncate mt-0.5">{xiuMoe.gallery.altSubtitle}</div>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- 4x2 GENERAL BLOG TILE -->
+    <a
+      href={blog.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-metro-tile
+      class="metro-tile tile-4x2 bg-metro-indigo p-4"
+    >
+      <div class="flex items-start justify-between w-full gap-2">
+        <div class="min-w-0">
+          <div class="text-xl sm:text-2xl metro-light leading-tight truncate">{blog.label}</div>
+          <div class="text-xs metro-mono opacity-80 mt-1 truncate">{blog.domain}</div>
+        </div>
+        <div class="opacity-90 shrink-0">
+          <MetroIcons name="blog" class="w-8 h-8" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between w-full gap-2 text-xs opacity-90">
+        <span class="truncate">{blog.description}</span>
+        <span class="shrink-0" aria-hidden="true">↗</span>
+      </div>
+    </a>
+  </div>
+</section>

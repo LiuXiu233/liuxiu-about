@@ -1,0 +1,94 @@
+---
+import { METRO_ACCENTS, type ProfileData, type SiteConfig } from '../types/metro';
+
+interface Props {
+  site: SiteConfig;
+  profile: ProfileData;
+}
+
+const { site, profile } = Astro.props;
+---
+
+<header class="flex flex-wrap items-end justify-between gap-4 mb-7 sm:mb-10">
+  <!-- Classic Windows 8 Oversized Start Title -->
+  <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+    <h1 class="text-5xl sm:text-6xl metro-light leading-none tracking-tight">
+      {profile.startTitle}
+    </h1>
+    <p class="text-sm sm:text-lg metro-light" style="color: var(--metro-fg-muted);">
+      {profile.headerSubtitle}
+    </p>
+  </div>
+
+  <!-- Right Cluster: Minimal Metro Command Controls + Windows 8 User Tile -->
+  <div class="flex flex-wrap items-center gap-4 sm:gap-5 ml-auto">
+    <!-- Subtle Theme & Accent Quick Bar -->
+    <div class="flex items-center gap-3 text-xs">
+      <div
+        class="inline-flex items-center border"
+        style="border-color: var(--metro-border);"
+        role="group"
+        aria-label="Theme switcher"
+      >
+        <button
+          type="button"
+          data-set-theme="dark"
+          class="px-2.5 py-1 transition-colors cursor-pointer"
+        >
+          {profile.themeLabels.dark}
+        </button>
+        <button
+          type="button"
+          data-set-theme="midnight"
+          class="px-2.5 py-1 border-l transition-colors cursor-pointer"
+          style="border-color: var(--metro-border);"
+        >
+          {profile.themeLabels.midnight}
+        </button>
+        <button
+          type="button"
+          data-set-theme="light"
+          class="px-2.5 py-1 border-l transition-colors cursor-pointer"
+          style="border-color: var(--metro-border);"
+        >
+          {profile.themeLabels.light}
+        </button>
+      </div>
+
+      <div class="hidden md:flex items-center gap-1" role="group" aria-label="Accent colors">
+        {METRO_ACCENTS.map((accent) => (
+          <button
+            type="button"
+            data-set-accent={accent.id}
+            title={accent.name}
+            aria-label={accent.name}
+            class="w-4 h-4 cursor-pointer transition-transform hover:scale-110"
+            style={`background-color: ${accent.hex};`}
+          />
+        ))}
+      </div>
+    </div>
+
+    <!-- Classic Windows 8 Start User Badge -->
+    <button
+      type="button"
+      data-open-blade="career"
+      data-career-filter="all"
+      class="flex items-center gap-3 text-right group px-2 py-1 cursor-pointer transition-opacity hover:opacity-90"
+      aria-label={`${profile.name} — ${profile.overlays.careerTitle}`}
+    >
+      <div class="hidden sm:block">
+        <div class="text-base font-normal leading-tight">{profile.name}</div>
+        <div class="text-xs leading-tight mt-0.5" style="color: var(--metro-fg-muted);">
+          {profile.userBadgeSub}
+        </div>
+      </div>
+      <div
+        class="w-10 h-10 flex items-center justify-center text-white font-semibold text-sm tracking-tight bg-metro-accent shrink-0"
+        title={site.siteHost}
+      >
+        {profile.monogram}
+      </div>
+    </button>
+  </div>
+</header>

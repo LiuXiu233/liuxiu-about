@@ -1,0 +1,96 @@
+---
+import type { ProfileData } from '../types/metro';
+import MetroIcons from './MetroIcons.astro';
+
+interface Props {
+  profile: ProfileData;
+}
+
+const { profile } = Astro.props;
+---
+
+<div
+  id="blade-career"
+  data-metro-blade="career"
+  class="fixed inset-0 z-50 hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="career-blade-title"
+>
+  <div class="absolute inset-0 bg-black/75" data-close-blade></div>
+
+  <div class="metro-blade-panel relative z-10 ml-auto h-full w-full max-w-3xl overflow-y-auto metro-scroll p-6 sm:p-10">
+    <div class="space-y-6">
+      <div class="flex items-center justify-between gap-4">
+        <button
+          type="button"
+          data-close-blade
+          class="inline-flex items-center gap-2 text-sm opacity-80 hover:opacity-100 cursor-pointer"
+        >
+          <MetroIcons name="back" class="w-5 h-5" />
+          <span>{profile.overlays.backToStart}</span>
+        </button>
+
+        <span
+          id="career-pivot-counter"
+          class="text-xs metro-mono"
+          style="color: var(--metro-fg-subtle);"
+        >
+          PIVOT · {profile.identities.length}/{profile.identities.length}
+        </span>
+      </div>
+
+      <div>
+        <h2 id="career-blade-title" class="text-3xl sm:text-4xl metro-light tracking-tight">
+          {profile.overlays.careerTitle}
+        </h2>
+        <p class="text-xs sm:text-sm mt-1.5" style="color: var(--metro-fg-muted);">
+          {profile.overlays.careerSubtitle}
+        </p>
+      </div>
+
+      <!-- Authentic Windows Phone / Metro Oversized Typographic Pivot Tabs -->
+      <nav
+        class="flex flex-wrap gap-x-5 gap-y-2 border-b pb-3"
+        style="border-color: var(--metro-border);"
+        aria-label="Identity categories"
+      >
+        {profile.pivotTabs.map((tab, idx) => (
+          <button
+            type="button"
+            data-pivot-tab={tab.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class="text-base sm:text-lg metro-light pb-1 cursor-pointer transition-opacity"
+          >
+            {tab.label}
+          </button>
+        ))}
+      </nav>
+
+      <!-- All 12 Career Identity Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="career-identity-list">
+        {profile.identities.map((item) => (
+          <article
+            data-identity-card
+            data-category={item.category}
+            class="p-4 flex items-start gap-3.5"
+            style="background: var(--metro-surface); border-left: 3px solid var(--metro-accent);"
+          >
+            <span
+              class="text-2xl metro-light tabular-nums leading-none w-7 shrink-0"
+              style="color: var(--metro-fg-subtle);"
+            >
+              {String(item.id).padStart(2, '0')}
+            </span>
+            <div class="min-w-0 flex-1">
+              <h3 class="text-base font-medium leading-snug">{item.title}</h3>
+              <p class="text-xs mt-1 leading-relaxed" style="color: var(--metro-fg-muted);">
+                {item.organization}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>

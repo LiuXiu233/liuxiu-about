@@ -1,34 +1,36 @@
-.DS_Store
-.thumbs.db
-node_modules
+# Build output
+dist/
 
-# Quasar core related directories
-.quasar
-/dist
+# Generated Astro types & cache
+.astro/
 
-# Cordova related directories and files
-/src-cordova/node_modules
-/src-cordova/platforms
-/src-cordova/plugins
-/src-cordova/www
+# Dependencies
+node_modules/
 
-# Capacitor related directories and files
-/src-capacitor/www
-/src-capacitor/node_modules
-
-# BEX related directories and files
-/src-bex/www
-/src-bex/js/core
-
-# Log files
+# Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
 
-# Editor directories and files
-.idea
-.vscode
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# macOS & OS files
+.DS_Store
+Thumbs.db
+
+# Editors & IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
+*.sw?
+
+# Vercel local state
+.vercel/

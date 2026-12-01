@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import { METRO_ACCENTS, type ProfileData, type SiteConfig } from '../types/metro';
+
+interface Props {
+  site: SiteConfig;
+  profile: ProfileData;
+  title?: string;
+  description?: string;
+  noIndex?: boolean;
+}
+
+const {
+  site,
+  profile,
+  title = site.pageTitle,
+  description = site.metaDescription,
+  noIndex = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, site.siteUrl).toString();
+const sameAsLinks = [
+  profile.xiuMoe.url,
+  profile.studio.url,
+  profile.blog.url,
+  ...profile.socials.filter((s) => Boolean(s.url)).map((s) => s.url),
+];
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  alternateName: [profile.nativeName, profile.handle],
+  url: site.siteUrl,
+  email: `mailto:${profile.contact.email}`,
+  jobTitle: `${profile.primaryTitle} / ${profile.gameRole}`,
+  affiliation: profile.identities.map((i) => ({
+    '@type': 'Organization',
+    name: i.organization,
+  })),
+  sameAs: sameAsLinks,
+};
+
+const accentMap = Object.fromEntries(
+  METRO_ACCENTS.map((a) => [a.id, [a.hex, a.darkHex]])
+);
+---
+
+<!doctype html>
+<html lang={site.htmlLang} data-theme={site.defaultTheme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, follow" />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang={site.selfHrefLang} href={site.siteUrl} />
+    <link rel="alternate" hreflang={site.alternateHrefLang} href={site.alternateUrl} />
+    <link rel="alternate" hreflang="x-default" href="https://liuxiu.us" />
+
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={site.locale.replace('-', '_')} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content="#111111" />
+    <meta name="msapplication-TileColor" content="#1BA1E2" />
+
+    <!-- Structured Data (Person) -->
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+
+    <!-- Anti-FOUC Metro Theme & Accent Pre-paint Bootstrap -->
+    <script
+      is:inline
+      define:vars={{
+        defaultTheme: site.defaultTheme,
+        defaultAccent: site.defaultAccent,
+        accentMap,
+      }}
+    >
+      (function () {
+        try {
+          var theme = localStorage.getItem('liuxiu-metro-theme');
+          if (theme === 'dark' || theme === 'midnight' || theme === 'light') {
+            document.documentElement.dataset.theme = theme;
+          } else {
+            document.documentElement.dataset.theme = defaultTheme;
+          }
+          var accentId = localStorage.getItem('liuxiu-metro-accent') || defaultAccent;
+          var pair = accentMap[accentId] || accentMap[defaultAccent];
+          if (pair) {
+            document.documentElement.style.setProperty('--metro-accent', pair[0]);
+            document.documentElement.style.setProperty('--metro-accent-dark', pair[1]);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Classic Metro Bottom-Right Toast Stack (never overlaps top-right User Tile) -->
+    <div
+      id="metro-toast-container"
+      class="fixed bottom-5 right-4 sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"
+      aria-live="polite"
+    ></div>
+
+    <slot />
+  </body>
+</html>

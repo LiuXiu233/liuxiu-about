@@ -1,0 +1,242 @@
+---
+import type { ProfileData, SiteConfig } from '../types/metro';
+import MetroIcons from './MetroIcons.astro';
+
+interface Props {
+  site: SiteConfig;
+  profile: ProfileData;
+}
+
+const { site, profile } = Astro.props;
+const firstIdentity = profile.identities[0];
+---
+
+<section class="metro-turnstile" style="animation-delay: 40ms;" aria-label={profile.groups.core}>
+  <h2 class="text-sm font-normal tracking-wide mb-3 lowercase" style="color: var(--metro-fg-muted);">
+    {profile.groups.core}
+  </h2>
+
+  <div class="metro-group-grid-wide">
+    <!-- 4x4 (Mobile 4x3) HERO LIVE PROFILE TILE -> Opens Career Hub (no Code duplication!) -->
+    <button
+      type="button"
+      data-metro-tile
+      data-open-blade="career"
+      data-career-filter="all"
+      class="metro-tile tile-hero bg-metro-accent p-0"
+      aria-label={`${profile.name} ${profile.profileTile.label}`}
+    >
+      <div class="live-track">
+        <!-- Face 0: Identity & Primary Title -->
+        <div id="live-profile-0" class="live-face face-active p-4 sm:p-5 lg:p-6">
+          <div class="flex items-start justify-between gap-2 w-full">
+            <span class="text-[11px] uppercase tracking-widest opacity-80 metro-mono">
+              {site.siteHost}
+            </span>
+            <span class="px-2 py-0.5 text-[11px] bg-black/25 tracking-wide metro-mono">
+              ID: {profile.handle}
+            </span>
+          </div>
+
+          <div class="my-auto">
+            <div class="text-4xl sm:text-5xl xl:text-6xl metro-light leading-none tracking-tight">
+              {profile.name}
+            </div>
+            <div class="mt-3 text-sm sm:text-base xl:text-lg font-medium opacity-95">
+              {profile.primaryTitle}
+            </div>
+            <div class="text-xs sm:text-sm opacity-85 mt-1 leading-relaxed">
+              {profile.tagline}
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs opacity-90 border-t border-white/20 pt-2.5 w-full">
+            <span>{profile.profileTile.label}</span>
+            <span class="metro-mono opacity-95">{profile.profileTile.tapHint}</span>
+          </div>
+        </div>
+
+        <!-- Face 1: Live Roles (FIAT LUX ESPORTS Manager directly beneath SrcMax Studio Founder) -->
+        <div id="live-profile-1" class="live-face face-below p-4 sm:p-5 lg:p-6 bg-metro-accent-d">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-[11px] uppercase tracking-widest opacity-80 metro-mono">
+              {profile.profileTile.liveLabel}
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs metro-mono">
+              <span class="w-2 h-2 bg-white inline-block"></span>
+              {profile.handle}
+            </span>
+          </div>
+
+          <div class="my-auto space-y-1.5 sm:space-y-2">
+            <div class="text-[11px] uppercase tracking-wider opacity-75">
+              {profile.profileTile.activeRolesLabel}
+            </div>
+            <div class="text-base sm:text-lg xl:text-xl metro-light leading-snug">
+              {profile.profileTile.studioRole}
+            </div>
+            <div class="text-base sm:text-lg xl:text-xl font-medium leading-snug">
+              {profile.profileTile.primaryOrgRole}
+            </div>
+            <div class="text-xs opacity-80 pt-1">
+              {profile.gameRole} · {profile.profession}
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs opacity-90 border-t border-white/20 pt-2.5 w-full">
+            <span>{profile.name}</span>
+            <span class="metro-mono opacity-95">{profile.profileTile.tapHint}</span>
+          </div>
+        </div>
+      </div>
+    </button>
+
+    <!-- 2x2 CLASSIC WINDOWS 8 LIVE DIGITAL CLOCK & THEME CYCLE TILE -->
+    <button
+      type="button"
+      data-metro-tile
+      data-cycle-theme
+      class="metro-tile tile-2x2 bg-metro-clock p-3.5"
+      style="border-top: 3px solid var(--metro-accent);"
+      aria-label={profile.clockTile.label}
+    >
+      <div class="flex items-center justify-between w-full text-[10px] uppercase tracking-wider opacity-75 metro-mono">
+        <span>{profile.clockTile.timezoneLabel}</span>
+        <span class="inline-flex items-center gap-1">
+          <span class="w-1.5 h-1.5 bg-[#4fd1ff] inline-block"></span>
+          {profile.clockTile.statusOnline}
+        </span>
+      </div>
+
+      <div class="my-auto">
+        <div
+          id="metro-live-time"
+          class="text-3xl sm:text-4xl xl:text-[42px] metro-light leading-none tabular-nums tracking-tight"
+        >
+          --:--
+        </div>
+        <div id="metro-live-date" class="text-[11px] opacity-80 mt-1.5 truncate">
+          {profile.clockTile.label}
+        </div>
+      </div>
+
+      <div class="text-[10px] opacity-65 flex items-center justify-between w-full">
+        <span>{profile.clockTile.label}</span>
+        <span aria-hidden="true">◐</span>
+      </div>
+    </button>
+
+    <!-- 2x2 CAREER / 13 IDENTITIES LIVE COUNTER TILE -->
+    <button
+      type="button"
+      data-metro-tile
+      data-open-blade="career"
+      data-career-filter="all"
+      class="metro-tile tile-2x2 bg-metro-cobalt p-3.5"
+      aria-label={`${profile.identities.length} ${profile.careerTile.label}`}
+    >
+      <div class="flex items-baseline justify-between w-full">
+        <span class="text-3xl sm:text-4xl metro-light leading-none tabular-nums">
+          {profile.identities.length}
+        </span>
+        <span class="text-[11px] opacity-80 uppercase tracking-wider">
+          {profile.careerTile.countSuffix}
+        </span>
+      </div>
+
+      <div id="live-career-ticker" class="my-1 min-h-[34px] transition-opacity duration-300 w-full">
+        <div id="live-career-title" class="text-xs font-medium leading-tight truncate">
+          {firstIdentity.title}
+        </div>
+        <div id="live-career-org" class="text-[11px] opacity-80 leading-tight truncate mt-0.5">
+          {firstIdentity.organization}
+        </div>
+      </div>
+
+      <div class="text-[11px] opacity-90 flex items-center justify-between w-full">
+        <span class="truncate">{profile.careerTile.label}</span>
+        <span aria-hidden="true">→</span>
+      </div>
+    </button>
+
+    <!-- 3x2 (Mobile 4x2) FIAT LUX ESPORTS FLAGSHIP COMPETITIVE LIVE TILE -->
+    <button
+      type="button"
+      data-metro-tile
+      data-open-blade="career"
+      data-career-filter="esport"
+      class="metro-tile tile-half-wide bg-metro-crimson p-0"
+      aria-label={`${profile.competitive.clubName} ${profile.competitive.managerRole}`}
+    >
+      <div class="live-track">
+        <!-- Face 0: FIAT LUX ESPORTS Manager (Primary Competitive Identity) -->
+        <div id="live-game-0" class="live-face face-active p-4">
+          <div class="flex items-start justify-between w-full gap-2">
+            <span class="text-[11px] uppercase tracking-wider opacity-80">
+              {profile.competitive.label}
+            </span>
+            <div class="opacity-95 shrink-0">
+              <MetroIcons name="game" class="w-7 h-7 sm:w-8 sm:h-8" />
+            </div>
+          </div>
+
+          <div class="mt-auto">
+            <div class="text-lg sm:text-xl xl:text-2xl metro-light leading-tight tracking-tight">
+              {profile.competitive.clubName}
+            </div>
+            <div class="text-xs opacity-90 mt-1">{profile.competitive.managerRole}</div>
+          </div>
+        </div>
+
+        <!-- Face 1: Marvel Rivals Pro Player -->
+        <div id="live-game-1" class="live-face face-below p-4 bg-metro-crimson-d">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-[11px] uppercase tracking-wider opacity-75">
+              {profile.competitive.clubFooter}
+            </span>
+            <span class="text-xs opacity-80" aria-hidden="true">→</span>
+          </div>
+
+          <div class="mt-auto">
+            <div class="text-lg sm:text-xl metro-light leading-tight">
+              {profile.competitive.gameTitle}
+            </div>
+            <div class="text-xs opacity-85 mt-1">{profile.competitive.gameSub}</div>
+          </div>
+        </div>
+      </div>
+    </button>
+
+    <!-- 3x2 (Mobile 4x2) SRCMAX STUDIO TILE -->
+    <a
+      href={profile.studio.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-metro-tile
+      class="metro-tile tile-half-wide bg-metro-teal p-4"
+    >
+      <div class="flex items-start justify-between w-full gap-2">
+        <div class="min-w-0">
+          <div class="text-lg sm:text-xl xl:text-2xl metro-light leading-tight truncate">
+            {profile.studio.name}
+          </div>
+          <div class="text-[11px] metro-mono opacity-85 mt-0.5 truncate">
+            {profile.studio.domain}
+          </div>
+        </div>
+        <div class="opacity-90 shrink-0">
+          <MetroIcons name="studio" class="w-7 h-7 sm:w-8 sm:h-8" />
+        </div>
+      </div>
+
+      <div class="flex items-end justify-between w-full gap-2">
+        <span class="text-xs opacity-90 leading-snug line-clamp-2">
+          {profile.studio.description}
+        </span>
+        <span class="text-[11px] uppercase tracking-wider opacity-80 shrink-0">
+          {profile.studio.label} ↗
+        </span>
+      </div>
+    </a>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+---
+import CareerPivotBlade from '../components/CareerPivotBlade.astro';
+import CodeEasterEgg from '../components/CodeEasterEgg.astro';
+import CoreGroup from '../components/CoreGroup.astro';
+import MetroFooter from '../components/MetroFooter.astro';
+import SocialSystemGroup from '../components/SocialSystemGroup.astro';
+import StartHeader from '../components/StartHeader.astro';
+import UniverseGroup from '../components/UniverseGroup.astro';
+import WeChatModal from '../components/WeChatModal.astro';
+import { siteConfig } from '../config/site';
+import { profileData } from '../data/profile';
+import MetroLayout from '../layouts/MetroLayout.astro';
+import type { MetroRuntimeBootstrap } from '../scripts/metro-runtime';
+
+const runtimePayload: MetroRuntimeBootstrap = {
+  locale: siteConfig.locale,
+  defaultTheme: siteConfig.defaultTheme,
+  defaultAccent: siteConfig.defaultAccent,
+  identities: profileData.identities.map((i) => ({
+    title: i.title,
+    organization: i.organization,
+  })),
+  toasts: profileData.toasts,
+  themeLabels: profileData.themeLabels,
+};
+---
+
+<MetroLayout site={siteConfig} profile={profileData}>
+  <main class="min-h-dvh flex flex-col justify-between max-w-[1620px] mx-auto px-4 sm:px-8 lg:px-10 py-6 sm:py-8 lg:py-10">
+    <div>
+      <StartHeader site={siteConfig} profile={profileData} />
+
+      <div class="metro-start-clusters">
+        <CoreGroup site={siteConfig} profile={profileData} />
+        <UniverseGroup profile={profileData} />
+        <SocialSystemGroup site={siteConfig} profile={profileData} />
+      </div>
+    </div>
+
+    <MetroFooter site={siteConfig} profile={profileData} />
+  </main>
+
+  <!-- Interactive Metro Overlays -->
+  <CareerPivotBlade profile={profileData} />
+  <WeChatModal profile={profileData} />
+  <CodeEasterEgg profile={profileData} />
+
+  <!-- Serialized Config + Lightweight Metro Runtime -->
+  <script
+    id="metro-runtime-data"
+    type="application/json"
+    set:html={JSON.stringify(runtimePayload)}
+  />
+  <script>
+    import { initMetroRuntime, type MetroRuntimeBootstrap } from '../scripts/metro-runtime';
+
+    const el = document.getElementById('metro-runtime-data');
+    if (el?.textContent) {
+      const config = JSON.parse(el.textContent) as MetroRuntimeBootstrap;
+      initMetroRuntime(config);
+    }
+  </script>
+</MetroLayout>

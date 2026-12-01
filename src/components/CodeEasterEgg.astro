@@ -1,0 +1,87 @@
+---
+import type { ProfileData } from '../types/metro';
+import MetroIcons from './MetroIcons.astro';
+
+interface Props {
+  profile: ProfileData;
+}
+
+const { profile } = Astro.props;
+const l = profile.codeSnippetLabels;
+
+const codeSnippet = `let xiu = {
+  ${l.name}: "${profile.nativeName}",
+  ${l.id}: "${profile.handle}",
+  ${l.title}: "${profile.primaryTitle}",
+  ${l.email}: "${profile.contact.email}",
+  ${l.profession}: "${profile.profession}",
+  ${l.game}: "${profile.gameRole}",
+  ${l.sites}: {
+    ${l.portal}: "${profile.xiuMoe.url}",
+    ${l.blog}: "${profile.blog.url}"
+  },
+  ${l.studio}: "${profile.studio.name} (${profile.studio.url})",
+  ${l.contacts}: {
+    ${l.qq}: "${profile.contact.qq}",
+    ${l.mobile}: "${profile.contact.mobile}"
+  },
+  ${l.identities}: [
+${profile.identities
+  .map(
+    (item) =>
+      `    { ${l.roleTitle}: "${item.title}", ${l.organization}: "${item.organization}" }`
+  )
+  .join(',\n')}
+  ]
+};`;
+---
+
+<div
+  id="blade-code"
+  data-metro-blade="code"
+  class="fixed inset-0 z-50 hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="code-blade-title"
+>
+  <div class="absolute inset-0 bg-black/75" data-close-blade></div>
+
+  <div class="metro-blade-panel relative z-10 ml-auto h-full w-full max-w-3xl overflow-y-auto metro-scroll p-6 sm:p-10">
+    <div class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          data-close-blade
+          class="inline-flex items-center gap-2 text-sm opacity-80 hover:opacity-100 cursor-pointer"
+        >
+          <MetroIcons name="back" class="w-5 h-5" />
+          <span>{profile.overlays.backToStart}</span>
+        </button>
+
+        <button
+          type="button"
+          data-copy-label="let xiu"
+          data-copy-value={codeSnippet}
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-white bg-metro-accent hover:brightness-110 transition-all cursor-pointer"
+        >
+          <MetroIcons name="copy" class="w-3.5 h-3.5" />
+          <span>{profile.overlays.copyCodeBtn}</span>
+        </button>
+      </div>
+
+      <div>
+        <h2 id="code-blade-title" class="text-3xl sm:text-4xl metro-light tracking-tight">
+          {profile.overlays.codeTitle}
+        </h2>
+        <p class="text-xs sm:text-sm mt-1.5" style="color: var(--metro-fg-muted);">
+          {profile.overlays.codeSubtitle}
+        </p>
+      </div>
+
+      <pre
+        class="p-5 metro-mono text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words overflow-x-auto metro-scroll"
+        style="background: #0d1117; color: #e6edf3; border-left: 3px solid var(--metro-accent);"
+      ><code>{codeSnippet}</code><span class="code-cursor" aria-hidden="true"></span></pre>
+    </div>
+  </div>
+</div>

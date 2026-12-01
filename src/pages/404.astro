@@ -1,0 +1,41 @@
+---
+import { siteConfig } from '../config/site';
+import { profileData } from '../data/profile';
+import MetroLayout from '../layouts/MetroLayout.astro';
+---
+
+<MetroLayout
+  site={siteConfig}
+  profile={profileData}
+  title={profileData.notFound.title}
+  noIndex={true}
+>
+  <main class="min-h-dvh flex items-center bg-metro-accent text-white px-6 sm:px-12 py-16">
+    <div class="max-w-2xl space-y-6 metro-turnstile">
+      <div class="text-8xl sm:text-9xl metro-light leading-none select-none" aria-hidden="true">
+        :(
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl metro-light leading-snug">
+        {profileData.notFound.heading}
+      </h1>
+
+      <p class="text-sm sm:text-base opacity-90 leading-relaxed max-w-xl">
+        {profileData.notFound.description}
+      </p>
+
+      <div class="text-xs metro-mono opacity-80 pt-2">
+        {profileData.notFound.code}
+      </div>
+
+      <div class="pt-4">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#111111] font-medium text-sm hover:opacity-90 transition-opacity"
+        >
+          ← {profileData.notFound.backButton}
+        </a>
+      </div>
+    </div>
+  </main>
+</MetroLayout>

@@ -1,0 +1,170 @@
+---
+import type { ProfileData, SiteConfig } from '../types/metro';
+import MetroIcons from './MetroIcons.astro';
+
+interface Props {
+  site: SiteConfig;
+  profile: ProfileData;
+}
+
+const { site, profile } = Astro.props;
+---
+
+<section
+  class="metro-turnstile"
+  style="animation-delay: 180ms;"
+  aria-label={profile.groups.network}
+>
+  <h2 class="text-sm font-normal tracking-wide mb-3 lowercase" style="color: var(--metro-fg-muted);">
+    {profile.groups.network}
+  </h2>
+
+  <div class="metro-group-grid">
+    <!-- 8 SOCIAL PLATFORMS AS CRISP 1x1 METRO MOSAIC (2 rows x 4 columns) -->
+    {profile.socials.map((social) =>
+      social.isWeChatModal ? (
+        <button
+          type="button"
+          data-metro-tile
+          data-open-blade="wechat"
+          class={`metro-tile tile-social-sq ${social.tileClass} p-1.5`}
+          title={`${social.name} (${social.handle})`}
+          aria-label={social.name}
+        >
+          <MetroIcons name={social.key} class="w-6 h-6 sm:w-7 sm:h-7" />
+          <span class="hidden sm:block text-[10px] leading-none mt-1.5 opacity-85 truncate max-w-full px-1">
+            {social.shortName}
+          </span>
+        </button>
+      ) : (
+        <a
+          href={social.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-metro-tile
+          class={`metro-tile tile-social-sq ${social.tileClass} p-1.5`}
+          title={`${social.name} (${social.handle})`}
+          aria-label={social.name}
+        >
+          <MetroIcons name={social.key} class="w-6 h-6 sm:w-7 sm:h-7" />
+          <span class="hidden sm:block text-[10px] leading-none mt-1.5 opacity-85 truncate max-w-full px-1">
+            {social.shortName}
+          </span>
+        </a>
+      )
+    )}
+
+    <!-- 4x2 DIRECT CONTACT INTERACTIVE TILE (Unified xiu@srcmax.com) -->
+    <div class="metro-tile tile-4x2 bg-metro-emerald p-3.5 sm:p-4 cursor-default">
+      <div class="flex items-center justify-between w-full">
+        <span class="text-xs uppercase tracking-wider opacity-90 font-medium">
+          {profile.contact.label}
+        </span>
+        <span class="text-[11px] opacity-80">{profile.contact.copyHint}</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-1.5 my-auto w-full text-xs metro-mono">
+        <button
+          type="button"
+          data-copy-label={profile.contact.emailLabel}
+          data-copy-value={profile.contact.email}
+          class="flex items-center justify-between px-2.5 py-1.5 bg-black/20 hover:bg-black/35 transition-colors text-left cursor-pointer w-full"
+        >
+          <span class="truncate">MAIL · {profile.contact.email}</span>
+          <span class="opacity-85 shrink-0 ml-2">
+            <MetroIcons name="copy" class="w-3.5 h-3.5" />
+          </span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <button
+            type="button"
+            data-copy-label={profile.contact.qqLabel}
+            data-copy-value={profile.contact.qq}
+            class="flex items-center justify-between px-2 py-1.5 bg-black/20 hover:bg-black/35 transition-colors text-left cursor-pointer min-w-0"
+          >
+            <span class="truncate">QQ · {profile.contact.qq}</span>
+            <span class="opacity-85 shrink-0 ml-1">
+              <MetroIcons name="copy" class="w-3.5 h-3.5" />
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-copy-label={profile.contact.mobileLabel}
+            data-copy-value={profile.contact.mobile}
+            class="flex items-center justify-between px-2 py-1.5 bg-black/20 hover:bg-black/35 transition-colors text-left cursor-pointer min-w-0"
+          >
+            <span class="truncate">{profile.contact.mobile}</span>
+            <span class="opacity-85 shrink-0 ml-1">
+              <MetroIcons name="copy" class="w-3.5 h-3.5" />
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2x2 SINGLE UNIQUE CODE VIEW TILE (let xiu = {}) -->
+    <button
+      type="button"
+      data-metro-tile
+      data-open-blade="code"
+      class="metro-tile tile-2x2 bg-metro-steel p-3.5"
+      aria-label={profile.overlays.codeTitle}
+    >
+      <div class="flex items-start justify-between w-full">
+        <MetroIcons name="code" class="w-7 h-7" />
+        <span class="text-[10px] uppercase tracking-wider opacity-75">{profile.codeTile.label}</span>
+      </div>
+
+      <div class="w-full">
+        <div class="metro-mono text-xs sm:text-sm font-medium leading-tight">
+          <span class="text-[#eec08b]">let</span> xiu = &#123;&#125;;<span class="code-cursor" aria-hidden="true"></span>
+        </div>
+        <div class="text-[11px] opacity-80 truncate mt-1">{profile.codeTile.title}</div>
+      </div>
+    </button>
+
+    <!-- 2x1 CROSS-SITE LANGUAGE SWITCH TILE -->
+    <a
+      href={site.alternateUrl}
+      hreflang={site.alternateHrefLang}
+      data-metro-tile
+      class="metro-tile tile-2x1 bg-metro-violet px-3.5 py-2.5 flex-row! items-center! justify-between! gap-2"
+      aria-label={`${profile.languageTile.label}: ${profile.languageTile.title}`}
+    >
+      <div class="min-w-0">
+        <div class="text-sm sm:text-base metro-light leading-tight truncate">
+          {profile.languageTile.title}
+        </div>
+        <div class="text-[10px] metro-mono opacity-80 truncate mt-0.5">
+          {profile.languageTile.subtitle}
+        </div>
+      </div>
+      <div class="opacity-90 shrink-0">
+        <MetroIcons name="globe" class="w-5 h-5 sm:w-6 sm:h-6" />
+      </div>
+    </a>
+
+    <!-- 2x1 PERSONALIZE ACCENT COLOR TILE -->
+    <button
+      type="button"
+      data-metro-tile
+      data-cycle-accent
+      class="metro-tile tile-2x1 bg-metro-accent px-3.5 py-2.5 flex-row! items-center! justify-between! gap-2"
+      aria-label={profile.themeTile.title}
+    >
+      <div class="min-w-0">
+        <div class="text-sm sm:text-base metro-light leading-tight truncate">
+          {profile.themeTile.title}
+        </div>
+        <div id="tile-accent-hex" class="text-[10px] metro-mono opacity-85 truncate mt-0.5">
+          #1BA1E2
+        </div>
+      </div>
+      <div class="opacity-90 shrink-0">
+        <MetroIcons name="palette" class="w-5 h-5 sm:w-6 sm:h-6" />
+      </div>
+    </button>
+  </div>
+</section>

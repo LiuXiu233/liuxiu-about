@@ -1,0 +1,72 @@
+---
+import type { ProfileData } from '../types/metro';
+import MetroIcons from './MetroIcons.astro';
+
+interface Props {
+  profile: ProfileData;
+}
+
+const { profile } = Astro.props;
+---
+
+<div
+  id="blade-wechat"
+  data-metro-blade="wechat"
+  class="fixed inset-0 z-50 hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="wechat-blade-title"
+>
+  <div class="absolute inset-0 bg-black/75" data-close-blade></div>
+
+  <div class="metro-blade-panel relative z-10 ml-auto h-full w-full max-w-xl overflow-y-auto metro-scroll p-6 sm:p-10">
+    <div class="space-y-6">
+      <button
+        type="button"
+        data-close-blade
+        class="inline-flex items-center gap-2 text-sm opacity-80 hover:opacity-100 cursor-pointer"
+      >
+        <MetroIcons name="back" class="w-5 h-5" />
+        <span>{profile.overlays.backToStart}</span>
+      </button>
+
+      <div>
+        <h2 id="wechat-blade-title" class="text-3xl sm:text-4xl metro-light tracking-tight">
+          {profile.overlays.wechatTitle}
+        </h2>
+        <p class="text-xs sm:text-sm mt-1.5" style="color: var(--metro-fg-muted);">
+          {profile.overlays.wechatSubtitle}
+        </p>
+      </div>
+
+      <div class="max-w-sm bg-white text-[#111111] p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-black/10 pb-3">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 bg-metro-wechat text-white flex items-center justify-center">
+              <MetroIcons name="wechat" class="w-5 h-5" />
+            </span>
+            <div>
+              <div class="font-semibold text-sm leading-tight">{profile.name}</div>
+              <div class="text-xs text-black/60 metro-mono">{profile.handle}</div>
+            </div>
+          </div>
+          <span class="text-[11px] metro-mono text-black/45">WECHAT</span>
+        </div>
+
+        <div class="bg-[#f8f8f8] border border-black/10 p-2">
+          <img
+            src="/assets/wechat.png"
+            alt={`${profile.name} WeChat QR Code`}
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block"
+          />
+        </div>
+
+        <p class="text-xs text-black/70 text-center leading-relaxed">
+          {profile.overlays.wechatHint}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
